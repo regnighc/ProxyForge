@@ -25,7 +25,7 @@ cd card-proxy-maker
 docker compose up --build -d
 
 # Open in browser
-open http://localhost
+open http://localhost:12825
 ```
 
 ## Update
