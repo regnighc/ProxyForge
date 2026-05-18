@@ -1,0 +1,171 @@
+.card-slot {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+/* Remove duplicate borders on grid edges - handled by grid container */
+.card-slot:first-child,
+.card-slot:nth-child(3n+1) {
+  border-left: none;
+}
+
+/* ── Empty state ── */
+.card-slot--empty {
+  cursor: pointer;
+}
+
+.card-slot--empty:hover {
+  background: var(--bg-card-alt);
+}
+
+.card-slot--empty:hover .card-slot__placeholder {
+  border-color: var(--gold-border-h);
+  color: var(--gold);
+}
+
+.card-slot--empty:hover .card-slot__hint {
+  color: var(--gold);
+}
+
+/* ── Drag over state ── */
+.card-slot--drag-over {
+  background: color-mix(in srgb, var(--gold) 8%, var(--bg-card));
+}
+
+.card-slot--drag-over .card-slot__placeholder {
+  border-color: var(--gold) !important;
+  color: var(--gold-bright) !important;
+}
+
+/* ── Uploading state ── */
+.card-slot--uploading {
+  pointer-events: none;
+}
+
+/* ── Placeholder ── */
+.card-slot__placeholder {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px dashed var(--border-md);
+  border-radius: 4px;
+  color: var(--text-dim);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.card-slot__num {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  line-height: 1;
+  font-family: var(--font-mono);
+}
+
+.card-slot__hint {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: color 0.15s;
+  line-height: 1;
+}
+
+/* ── Filled state ── */
+.card-slot--filled {
+  cursor: default;
+}
+
+.card-slot__img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* fill exactly — cards should be correct aspect ratio */
+  display: block;
+}
+
+/* ── Hover overlay (actions) ── */
+.card-slot__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.card-slot--filled:hover .card-slot__overlay {
+  opacity: 1;
+}
+
+.card-slot__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(20, 28, 48, 0.9);
+  color: var(--text);
+  transition: all 0.15s ease;
+  backdrop-filter: blur(4px);
+}
+
+.card-slot__action-btn--replace:hover {
+  background: color-mix(in srgb, var(--gold) 20%, var(--bg-card));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.card-slot__action-btn--remove:hover {
+  background: var(--red-dim);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ── Upload in-progress overlay ── */
+.card-slot__uploading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+/* ── Spinner ── */
+.card-slot__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(200, 145, 58, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Accessibility: keyboard focus */
+.card-slot--empty:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}

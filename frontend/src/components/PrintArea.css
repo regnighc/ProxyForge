@@ -1,0 +1,97 @@
+.print-area-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px 0;
+  min-width: 0;
+  position: relative;
+}
+
+.print-area-scale {
+  transform-origin: top center;
+  /* transition: transform 0.2s ease; — omit: causes jank on resize */
+}
+
+/* The A4 "paper" canvas */
+.print-area {
+  position: relative;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 4px 24px rgba(0,0,0,0.7),
+    0 24px 80px rgba(0,0,0,0.5);
+  /* Prevent any sub-pixel bleed on edges */
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.print-area__paper {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+.print-area__grid {
+  position: absolute;
+  border-left: 1px solid rgba(0,0,0,0.08);
+  border-top:  1px solid rgba(0,0,0,0.08);
+}
+
+/* Info badge */
+.print-area__badge {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.print-area__badge-sep {
+  opacity: 0.4;
+}
+
+/* Spacer: sits below the scaled element to push the scroll container */
+.print-area-spacer {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* ── Print styles ─────────────────────────────────────────────────────────── */
+@media print {
+  .print-area-wrapper {
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .print-area-scale {
+    transform: none !important;
+  }
+
+  .print-area {
+    width:  210mm !important;
+    height: 297mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-area__grid {
+    border: none !important;
+  }
+
+  .no-print,
+  .print-area__badge {
+    display: none !important;
+  }
+}

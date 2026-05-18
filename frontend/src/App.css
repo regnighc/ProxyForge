@@ -1,0 +1,51 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--bg-base);
+}
+
+.app__main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(200,145,58,0.04) 0%, transparent 70%),
+    var(--bg-base);
+  position: relative;
+}
+
+/* Background texture dots */
+.app__main::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure PrintArea sits above the texture */
+.app__main > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media print {
+  .app {
+    display: block !important;
+    height: auto !important;
+  }
+
+  .app__main {
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  .app__main::before {
+    display: none !important;
+  }
+}
