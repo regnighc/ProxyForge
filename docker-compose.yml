@@ -69,7 +69,7 @@ services:
     container_name: proxyforge-frontend
     restart: unless-stopped
     ports:
-      - "80:80"           # Change to e.g. "8080:80" if port 80 is taken
+      - "12825:80"           # Change to e.g. "8080:80" if port 80 is taken
     depends_on:
       backend:
         condition: service_healthy
