@@ -2,6 +2,8 @@
 
 Print-perfect A4 proxy sheets for **Pokémon TCG**, **Magic: The Gathering**, and **Disney Lorcana**.
 
+Disclaimer! This is absolutely well and truly, shamelessly vibe coded. I made it for my own convenience so use it or dont.
+
 ## Features
 
 - 🃏 **Multi-format card sizes** — Pokémon (63×88 mm), MTG (63.5×88.9 mm), Lorcana (63×88 mm)
